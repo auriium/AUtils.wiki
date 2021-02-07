@@ -65,8 +65,10 @@ public class ConfigTest extends AConfig {
 
    @AField(location="Stuff.pluginPrefix")
    public String pluginPrefix = "coolPlugin";
+
    @AField(location="Stuff.countdownTimer")
    public Integer countdownTimer = 15;
+
    @AField(location = "isLockdown")
    public boolean isLockdown = true;
 
@@ -151,4 +153,4 @@ _Disclaimer 2:_
 
 Yes, this breaks encapsulation rules. No, i do not care. I wrote the config system a while back and do not feel like rewriting it, and it works fine for anyone wanting simple config fun sexy time. If you give enough shits, use a config system that handles encapsulation via method like DazzleConf
 
- - Aurium
+ _-Aurium_
