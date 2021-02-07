@@ -24,18 +24,18 @@ To register commands into this commandManager is astoundingly simple. Call the m
 
 A typical usage of this is in the onEnable method.
 
-`
-public class Command extends SpigotPlugin {
 
-   @Inject private ACommandManager commandManager;
-   @Inject private CommandTest commandTest;
+`public class Command extends SpigotPlugin {`
 
-   @Override
-   public void onEnable() {
-      commandManager.registerCommand(commandTest);
-   }
-}
-`
+   `@Inject private ACommandManager commandManager;`
+   `@Inject private CommandTest commandTest;`
+
+   `@Override`
+   `public void onEnable() {`
+      `commandManager.registerCommand(commandTest);`
+   `}`
+`}`
+
 
 You will need an instance of your command class to use this, so let's discuss that next.
 
