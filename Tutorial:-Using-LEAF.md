@@ -24,15 +24,15 @@ To register commands into this commandManager is astoundingly simple. Call the m
 
 A typical usage of this is in the onEnable method.
 
-`
-@Inject ACommandManager commandManager;
+`@Inject ACommandManager commandManager;
 @Inject CommandTest commandTest;
 
 @Override
 public void onEnable() {
    commandManager.registerCommand(commandTest);
-}
-`
+}`
+
+
 
 You will need an instance of your command class to use this, so let's discuss that next.
 
