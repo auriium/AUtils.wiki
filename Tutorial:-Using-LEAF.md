@@ -24,18 +24,14 @@ To register commands into this commandManager is astoundingly simple. Call the m
 
 A typical usage of this is in the onEnable method.
 
+```
+@Inject ACommandManager commandManager;
+@Inject CommandTest lah;
 
-`public class Command extends SpigotPlugin {`
-
-   `@Inject private ACommandManager commandManager;`
-   `@Inject private CommandTest commandTest;`
-
-   `@Override`
-   `public void onEnable() {`
-      `commandManager.registerCommand(commandTest);`
-   `}`
-`}`
-
+public void onEnable() {
+  commandManager.registerCommand(lah);
+}
+```
 
 You will need an instance of your command class to use this, so let's discuss that next.
 
@@ -70,9 +66,10 @@ code I write so what do I know.
 
 Here is an example of a command class that extends AMapExecutor.
 
-`
+```
 public class APointTest extends AMapExecutor {
-    private NewLeafMap map = new NewLeafMap.Builder(getName()).basePoint(builder -> {
+    
+private NewLeafMap map = new NewLeafMap.Builder(getName()).basePoint(builder -> {
         return builder.setHandler((s,a) -> {
            s.sendMessage("CUM GOD");
         });
@@ -118,7 +115,7 @@ public class APointTest extends AMapExecutor {
         return "balh";
     }
 }
-`
+```
 
 # Building a LeafMap
 
@@ -142,7 +139,8 @@ A newLeaf with a baseValue handles logic with ARGUMENTS. This will be explained 
 _"this is still so confusing for me what the fuck does any of that mean"_
 
 Think of Trees. the newleafmap is the base of the tree. a splitleaf is like a branch - it splits that base into two or more. a pointleaf or valueleaf
-is the endpoint of a branch.                            
+is the endpoint of a branch.  
+```                          
 
                                                         - PointLeaf
                                                       / 
@@ -152,6 +150,7 @@ NewLeafMap - - - - - - - -SplitLeaf -                   - PointLeaf
                                       \
                                         PointLeaf
 
+```
 # Leaves: the PointLeaf.
 
 A pointLeaf is the most simple of leaf. When arguments are passed to the command that cause this leaf to trigger, it simply
@@ -159,11 +158,13 @@ runs the provided handler.
 
 If you want a command that does one thing no matter the arguments, build a NewLeafMap with a single pointLeaf.
 
-`private NewLeafMap map = new NewLeafMap.Builder(getName()).basePoint(builder -> {
+```
+private NewLeafMap map = new NewLeafMap.Builder(getName()).basePoint(builder -> {
         return builder.setHandler((s,a) -> {
            s.sendMessage("CUM GOD");
         });
-    }).hasNoArgs(true).build();`
+    }).hasNoArgs(true).build();
+```
 
 The command that runs this map will do one thing, and that's send the message "CUM GOD" to the sender of the command.
 
