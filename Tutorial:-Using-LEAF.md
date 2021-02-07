@@ -172,6 +172,110 @@ Alternatively you can append this to a SplitLeaf.
 
 # Leaves: the SplitLeaf
 
+This leaf is able to branch into multiple more leafs. You can also attach more SplitLeaves to other SplitLeaves making _giant fucking messes_ branching commands.
 
+```
+private NewLeafMap newMap = new NewLeafMap.Builder(getName())
+            .baseSplit(builder -> {
+                return builder
+                        .point("args0hello",builder1 -> {
+                            return builder1.setHandler((player,args) -> {
+                                player.sendMessage("args0 command!");
+                            });
+                        })
+                        .split("args0split",builder1 -> {
+                            return builder1.pointDefaultArgs("first",builder2 -> {
+                                return builder2.setHandler((sender,args) -> {
+                                    sender.sendMessage("first command!");
+                                });
+                            }).point("second",builder2 -> {
+                                return builder2.setHandler((sender,args) -> {
+                                    sender.sendMessage("second command!");
+                                });
+                            }).value("value",builder2 -> {
+                                return builder2.argument(new StringArgument("cum_type").withDefault("blue"))
+                                        .setHandler((sender,args) -> {
+                                            sender.sendMessage("You have the nice color of " + args.getString("cum_type"));
+                                        });
+                            });
+                        })
+            }).build();
+```
 
+This leafMap has a base of a SplitMap, and branches into either 
+
+* a pointLeaf of args0hello 
+or 
+* another split of args0split, which branches into 2 point args of "first" and "second" as well as a value arg of "value"
+
+This command's full tree looks like
+
+/commandname args0hello
+/commandname args0split first
+/commandname args0split second
+/commandname args0split value %CUM_TYPE%
+
+If you want a default leaf for your SplitLeaf (the leaf used if no arguments are provided) return a builder with defaultArgs in the build method name
+instead of a normal builder.
+
+# Leaves: the ValueLeaf
+
+This leaf allows you to run a command with multiple or less arguments from the position that it is at, while still working with objects and not strings.
+Arguments must be provided to the ValueLeaf.
+
+```
+private NewLeafMap map = new NewLeafMap.Builder(getName())
+            .hasNoArgs(true)
+            .baseValue(builder -> {
+                return builder
+                        .argument(new EnumArgument("bool",set).withDefault(Toggle.DEFAULT))
+                        .setHandler((sender,args) -> {
+                            switch ((Toggle) args.getEnum("bool")) {
+                                case ON:
+                                    sender.sendMessage("ON");
+                                    break;
+                                case OFF:
+                                    sender.sendMessage("OFF");
+                                    break;
+                                case DEFAULT:
+                                    sender.sendMessage("DEFAULT");
+                                    break;
+                            }
+                        })
+                        .pointWrongArgs(builder1 -> builder1.setHandler((sender,args) -> {
+                            sender.sendMessage(String.join(" ", args));
+                        }));
+            }).build();
+```
+
+This command's first argument is an EnumArgument (which provides from a list of enums) that has a default of enumerator Toggle's Toggle.Default.
+Arguments are input sensitive. If an EnumArgument is added and then a IntegerArgument, the positioning of the command would look like
+
+/commandname EnumInput IntegerInput
+
+All "Arguments" must be provided with a stringly-typed identifier. This EnumArgument's identifier is the retardedly named "bool".
+
+This command will check if the command looks like
+
+/commandname OFF
+/commandname ON
+/commandname DEFAULT
+
+by retrieving the previous stringly typed identifier of "bool" from the Arguments object (notated as "args") and then checking if it matches.
+
+Next, this NewLeafMap has a pointWrongArgs, which means that if the argument provided is not an enum from the provided list of enums in TOGGLE, instead of failing and throwing an exception, the logic in the PointLeaf under method pointWrongArgs is called, sending a message.
+
+# ACommandManager - Lower level interfaces.
+
+Let's say this leaf map shit is too complicated for you _understandedble_ and you just want to have a command that can
+
+* be non-version specific (spigot or bungee!)
+* handle permissions and command hiding
+* handle incorrect executor 
+* handle tabcomplete without more fucking interfaces
+* register itself in the CommandManager without touching the spigot.yml
+
+Easy! Just extend the abstract class of ACommandExecutor instead of AMapExecutor. AMapExecutor is just a high level extension of ACommandExecutor, while extending ACommandExecutor lets you interact with the command logic without having everything handled for you.
+
+If even ACommandExecutor is too hands-on for you, you can go to the base level of ACommand. This is an interface, and you will be expected to implement all code yourself.
 
